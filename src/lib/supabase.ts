@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import type { Database } from './database.types'
 
 const url = import.meta.env.VITE_SUPABASE_URL
 const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
@@ -9,6 +10,6 @@ if (!url || !publishableKey) {
   )
 }
 
-// The publishable key is safe in the browser: row-level security in the
-// database decides what each request can read or write.
-export const supabase = createClient(url, publishableKey)
+// The publishable key is safe in the browser: row-level security and the database
+// functions decide what each request can read or write.
+export const supabase = createClient<Database>(url, publishableKey)
